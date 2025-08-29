@@ -1,0 +1,13 @@
+@tailwind base;@tailwind components;@tailwind utilities;
+:root{--bg:#0f172a;--card:#111827;--muted:#94a3b8;--text:#e5e7eb;--accent:#22c55e}
+body{@apply text-gray-200; background:linear-gradient(135deg,#0b1229,#0a1323 40%,#0c1630)}
+.container{@apply max-w-6xl mx-auto px-4}
+.card{@apply rounded-2xl border border-white/10 bg-white/5 p-4}
+.btn{@apply inline-flex items-center gap-2 font-semibold rounded-xl px-4 py-2 border border-white/10 bg-green-500 text-black hover:brightness-110}
+.btn-secondary{@apply bg-transparent text-white}
+.input{@apply rounded-xl border border-white/10 bg-[#0c142f] px-3 py-2 w-full outline-none}
+.chip{@apply text-xs rounded-full border border-white/10 bg-black/20 px-2.5 py-1}
+.avatar{@apply w-12 h-12 rounded-xl grid place-items-center font-extrabold bg-[#101828] border border-white/10 text-emerald-200}
+.muted{@apply text-slate-400}
+.grid-auto{@apply grid gap-3; grid-template-columns: repeat( auto-fit, minmax(260px, 1fr) )}
+.link{@apply underline hover:opacity-80}

@@ -1,0 +1,3 @@
+import { NextRequest, NextResponse } from 'next/server'
+import { supabaseAdmin } from '@/lib/supabaseServer'
+export async function GET(req:NextRequest){const {searchParams}=new URL(req.url);const doctor_id=Number(searchParams.get('doctor_id')||'0');const from=searchParams.get('from')||new Date().toISOString();const limit=Number(searchParams.get('limit')||'10');const sb=supabaseAdmin();let q=sb.from('slots').select('*').gte('start_time',from).order('start_time',{ascending:true}).limit(limit); if(doctor_id) q=q.eq('doctor_id',doctor_id); const {data,error}=await q; if(error) return NextResponse.json({error:error.message},{status:500}); return NextResponse.json({items:data}) }
